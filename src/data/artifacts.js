@@ -1,6 +1,7 @@
 import capstockBefore from "../assets/capstock-before.jpg";
 import capstockAfter from "../assets/capstock-after.jpg";
 import quicksilverWeek2 from "../assets/quicksilver-week2.png";
+import quicksilverWeek3 from "../assets/quicksilver-week3.png";
 
 const artifacts = [
   {
@@ -55,12 +56,14 @@ const artifacts = [
     title: "Artifact 5 — Quicksilver",
     subtitle: "Path of Exile Companion (Moonshot)",
     // Week 2 (Nov 22): the command center with live poe.ninja rates (Quicksilver docs/images/command-center.png).
+    // Week 3 (Nov 29): the Price checks tab after an in-game session (Quicksilver docs/images/price-checks.png).
     shots: [
-      { label: "Week 2", src: quicksilverWeek2, alt: "Quicksilver command center: connection status, league selector, currency rates table and data-source health" }
+      { label: "Week 2", src: quicksilverWeek2, alt: "Quicksilver command center: connection status, league selector, currency rates table and data-source health" },
+      { label: "Week 3", src: quicksilverWeek3, alt: "Quicksilver Price checks tab: seven in-game checks with item, estimate, source and result, including trade-site floor prices and strong bases" }
     ],
-    description: "A Path of Exile companion app for Windows. An Elixir/OTP backend handles prices, the trade API and the game's log file. A C++/Qt 6 command center window shows a dashboard, and a transparent in-game overlay gives one-key price checks and trade requests. Built solo, with five Claude Code subagents as the team.",
-    status: "In progress (Week 2 check-in Nov 22)",
-    reflection: "Week 2: both halves work end to end. Quicksilver.exe starts the Elixir backend, connects over a local WebSocket, and shows live poe.ninja currency rates for the chosen league, plus the health of each data source. Most of the hard problems were Windows quirks, not features: a cmd startup script broke the build, and quitting hung until I gave the backend a different input pipe. A Job Object now makes sure the backend never outlives the app. 174 backend tests and 162 frontend test cases pass, and I tested every UI feature by hand. Next: the item parser, pricing, and the in-game overlay.",
+    description: "A Path of Exile companion app for Windows. An Elixir/OTP backend handles prices, the trade API and the game's log file. A C++/Qt 6 command center window shows a dashboard and a map profit tracker, and a transparent in-game overlay gives one-key price checks. Built solo, with five Claude Code subagents as the team.",
+    status: "In progress (Week 4, Dec 6)",
+    reflection: "Week 4: Quicksilver now installs like a normal Windows app. I packaged the Elixir backend as a release with its own Erlang runtime, so players don't need Elixir, and built Quicksilver-Setup.exe with Inno Setup: a 41 MB wizard that bundles the Qt client and the backend and installs the Visual C++ runtime when it's missing. To check it, I started the staged app with nothing but Windows on the PATH. I dropped the trade-whisper overlay I had planned, because most trades now go through shop tabs and the Currency Exchange instead of whispers, and built a Map profit tab in its place: I type my chaos and divines before buying maps, after buying them, and after selling the loot, and it shows the investment and the profit per map and per hour, saved per league. Currency icons now appear next to every price. The surprise was that GGG's image CDN fails the TLS check on my Erlang version, so the backend gets the same files from pathofexile.com instead, without loosening certificate checks, and only tries the CDN again after a week or an Erlang upgrade. One VERSION file now sets the version for the backend, the client and the installer. 425 backend tests and 20 frontend test suites pass. Next: a clean-machine install test, publishing v0.1 on GitHub Releases, and the demo for show and tell on Dec 7.",
     link: "https://github.com/dxu13UW/Quicksilver",
     links: [],
   },
