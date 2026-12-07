@@ -2,6 +2,7 @@ import capstockBefore from "../assets/capstock-before.jpg";
 import capstockAfter from "../assets/capstock-after.jpg";
 import quicksilverWeek2 from "../assets/quicksilver-week2.png";
 import quicksilverWeek3 from "../assets/quicksilver-week3.png";
+import quicksilverWeek4 from "../assets/quicksilver-week4.png";
 
 const artifacts = [
   {
@@ -57,9 +58,11 @@ const artifacts = [
     subtitle: "Path of Exile Companion (Moonshot)",
     // Week 2 (Nov 22): the command center with live poe.ninja rates (Quicksilver docs/images/command-center.png).
     // Week 3 (Nov 29): the Price checks tab after an in-game session (Quicksilver docs/images/price-checks.png).
+    // Week 4 (Dec 5): the Map profit tab with the SES-3 example session (frontend test snapshot, status bar cropped).
     shots: [
       { label: "Week 2", src: quicksilverWeek2, alt: "Quicksilver command center: connection status, league selector, currency rates table and data-source health" },
-      { label: "Week 3", src: quicksilverWeek3, alt: "Quicksilver Price checks tab: seven in-game checks with item, estimate, source and result, including trade-site floor prices and strong bases" }
+      { label: "Week 3", src: quicksilverWeek3, alt: "Quicksilver Price checks tab: seven in-game checks with item, estimate, source and result, including trade-site floor prices and strong bases" },
+      { label: "Week 4", src: quicksilverWeek4, alt: "Quicksilver Map profit tab: chaos and divines recorded at start, after buying maps and at the end, with spent, net profit, per map and per hour figures and a saved session" }
     ],
     description: "A Path of Exile companion app for Windows. An Elixir/OTP backend handles prices, the trade API and the game's log file. A C++/Qt 6 command center window shows a dashboard and a map profit tracker, and a transparent in-game overlay gives one-key price checks. Built solo, with five Claude Code subagents as the team.",
     status: "In progress (Week 4, Dec 6)",
