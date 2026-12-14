@@ -1,8 +1,6 @@
 import capstockBefore from "../assets/capstock-before.jpg";
 import capstockAfter from "../assets/capstock-after.jpg";
-import quicksilverWeek2 from "../assets/quicksilver-week2.png";
-import quicksilverWeek3 from "../assets/quicksilver-week3.png";
-import quicksilverWeek4 from "../assets/quicksilver-week4.png";
+import quicksilverFinal from "../assets/quicksilver-final.png";
 
 const artifacts = [
   {
@@ -56,13 +54,12 @@ const artifacts = [
   {
     title: "Artifact 5 — Quicksilver",
     subtitle: "Path of Exile Companion (Moonshot)",
-    // Week 2 (Nov 22): the command center with live poe.ninja rates (Quicksilver docs/images/command-center.png).
-    // Week 3 (Nov 29): the Price checks tab after an in-game session (Quicksilver docs/images/price-checks.png).
-    // Week 4 (Dec 5): the Map profit tab with the SES-3 example session (frontend test snapshot, status bar cropped).
+    // Final (Dec 13): the installed v0.5.0 Dashboard with live Covens rates, saved by the app's
+    // QUICKSILVER_SNAPSHOT_DIR dev aid. The Windows username in the client.ini path is blurred.
+    // `wide` makes the card span two grid columns so the screenshot is readable.
+    wide: true,
     shots: [
-      { label: "Week 2", src: quicksilverWeek2, alt: "Quicksilver command center: connection status, league selector, currency rates table and data-source health" },
-      { label: "Week 3", src: quicksilverWeek3, alt: "Quicksilver Price checks tab: seven in-game checks with item, estimate, source and result, including trade-site floor prices and strong bases" },
-      { label: "Week 4", src: quicksilverWeek4, alt: "Quicksilver Map profit tab: chaos and divines recorded at start, after buying maps and at the end, with spent, net profit, per map and per hour figures and a saved session" }
+      { label: "Quicksilver 0.5.0", src: quicksilverFinal, alt: "Quicksilver 0.5.0 command center: navigation sidebar, connection and game status, Getting started steps, and live Covens currency rates from poe.ninja with currency icons" }
     ],
     description: "A Path of Exile companion app for Windows. An Elixir/OTP backend handles prices, the trade API and Path of Building files. A C++/Qt 6 command center window has a currency dashboard, price-check history, a map profit tracker and a build page, and a transparent in-game overlay gives one-key price checks. It comes as a Windows installer and updates itself from GitHub Releases. Built solo, with five Claude Code subagents as the team.",
     status: "Released (v0.5.0, Dec 13)",

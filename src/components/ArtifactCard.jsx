@@ -9,7 +9,7 @@ function ArtifactCard({ artifact }) {
   const columns = rows ? Math.max(...rows.map((row) => row.length)) : 0;
 
   return (
-    <article className="artifact-card">
+    <article className={artifact.wide ? 'artifact-card artifact-card-wide' : 'artifact-card'}>
       <h3>{artifact.title}</h3>
       {artifact.subtitle && <p className="artifact-subtitle">{artifact.subtitle}</p>}
       {artifact.shots && (
